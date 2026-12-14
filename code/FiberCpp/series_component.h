@@ -37,7 +37,12 @@ public:
 
     double sc_k_stiff;                          /**< double holdering sc stiffness in N m^-1 */
 
+	double sc_eta;                              /**< double holding sc viscosity in N (m s^-1)^-1 */     
+
     double sc_force;                            /**< double holding the sc force in N m^-2 */
+
+	double sc_last_extension;                   /**< double holding the extension on the last
+                                                        time_step nm */             
 
     // Functions
 
@@ -65,7 +70,7 @@ public:
     * @param force the muscle force
     * @return double
     */
-    double return_series_extension(double muscle_force);
+    double return_series_extension(double muscle_force, double time_step_s);
 
     /**
     * double return_series_force(double series_extension)
@@ -73,6 +78,6 @@ public:
     * @param series_extension the extension of the series component
     * @return double
     */
-    double return_series_force(double series_extension);
+    double return_series_force_for_length(double test_length, double time_step_s);
 
 };

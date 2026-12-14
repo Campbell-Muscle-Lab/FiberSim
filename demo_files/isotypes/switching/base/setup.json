@@ -62,7 +62,7 @@
         "type": "twitch",
         "relative_to": "this_file",
         "sim_folder": "../sim_data",
-        "m_n": 25,
+        "m_n": 4,
         "protocol":
         {
             "protocol_folder": "../protocols",

@@ -232,6 +232,22 @@ void FiberSim_model::set_FiberSim_model_parameters_from_JSON_file_string(char JS
     else
         sc_k_stiff = GSL_NAN;
 
+    // Check if the series viscosity is specified
+    if (JSON_functions::check_JSON_member_exists(mus, "sc_eta"))
+    {
+        // Is it a number
+        if (JSON_functions::valid_JSON_member_number(mus, "sc_eta"))
+        {
+            sc_eta = mus["sc_eta"].GetDouble();
+        }
+        else
+        {
+            sc_eta = 0.0;
+        }
+    }
+    else
+        sc_eta = 0.0;
+
     // Check if temperature is specified - This part of the code ensures compatibility with FiberSim V2.0.2
 
     if (JSON_functions::check_JSON_member_exists(mus, "temperature"))

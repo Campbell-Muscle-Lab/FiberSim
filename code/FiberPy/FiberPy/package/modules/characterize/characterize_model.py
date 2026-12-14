@@ -394,6 +394,9 @@ def generate_model_files(json_analysis_file_string):
                     base_value = adj_model[a['class']][a['variable']]
                 
                     value = base_value * a['multipliers'][i]
+
+                    if not ('output_type' in a):
+                        a['output_type'] = 'float'
                 
                     if (a['output_type'] == 'int'):
                         adj_model[a['class']][a['variable']] = int(value)

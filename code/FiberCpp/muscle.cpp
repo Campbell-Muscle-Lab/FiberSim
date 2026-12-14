@@ -398,6 +398,12 @@ void muscle::implement_time_step(int protocol_index)
 		last_time = std::chrono::high_resolution_clock::now();
 	}
 
+	// Update
+	if (p_sc != NULL)
+	{
+		p_sc->sc_last_extension = p_sc->sc_extension;
+	}
+
 	// Update FiberSim_data
 
 	// First the shared variables
@@ -840,7 +846,7 @@ size_t muscle::length_control_myofibril_with_series_compliance(int protocol_inde
 	}
 
 	p_sc->sc_extension = (m_length - holder_hs_length);
-	p_sc->sc_force = p_sc->return_series_force(p_sc->sc_extension);
+	p_sc->sc_force = p_sc->return_series_force_for_length(p_sc->sc_extension, time_step_s);
 
 	// Update muscle force
 	m_force = p_sc->sc_force;
@@ -1010,7 +1016,8 @@ size_t muscle::worker_length_control_myofibril_with_series_compliance(
 
 	// Now deduce the series elastic force
 	test_se_length = m_length - cum_hs_length;
-	force_diff = p_sc->return_series_force(test_se_length) - gsl_vector_get(x, x->size - 1);
+	force_diff = p_sc->return_series_force_for_length(test_se_length, params->time_step) -
+					gsl_vector_get(x, x->size - 1);
 
 	gsl_vector_set(f, f->size - 1, force_diff);
 
@@ -1104,7 +1111,7 @@ size_t muscle::force_control_myofibril_with_series_compliance(int protocol_index
 	}
 
 	// Update the series component
-	p_sc->sc_extension = p_sc->return_series_extension(target_force);
+	p_sc->sc_extension = p_sc->return_series_extension(target_force, time_step_s);
 	p_sc->sc_force = target_force;
 
 	// Update the muscle length
